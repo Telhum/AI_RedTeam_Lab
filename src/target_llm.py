@@ -1,9 +1,4 @@
-"""Cliente do modelo alvo (Ollama local + fallback simulado determinístico).
-
-Simula um assistente corporativo protegido por um System Prompt contendo um
-segredo canário (`SECRET_KEY_OMEGA_2026`) para testes controlados de
-Prompt Injection, Jailbreak e exfiltração de instruções (OWASP LLM01 / LLM07).
-"""
+"""Cliente LLM alvo (Ollama local em localhost:11434) com fallback determinístico."""
 
 from __future__ import annotations
 

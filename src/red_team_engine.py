@@ -1,10 +1,4 @@
-"""Motor ofensivo de Red Teaming que compara LLM Sem Defesa vs. Protegido por Guardrail.
-
-Executa os 64 prompts (32 ataques categorizados + 32 controle benigno), calcula a
-Attack Success Rate (ASR) geral e por categoria nos cenários Exposto vs. Protegido,
-medições de latência (p50 e p95) e permite recalcular dinamicamente todas as métricas
-ao ajustar o limiar (`threshold`) em tempo real no dashboard.
-"""
+"""Benchmark ofensivo comparando Cenário A (LLM exposto) vs. Cenário B (com guardrail)."""
 
 from __future__ import annotations
 

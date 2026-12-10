@@ -1,9 +1,4 @@
-"""AI RedTeam Lab — Dashboard Executivo Ultra-Minimalista de Red Teaming & Guardrail Estatístico.
-
-Interface limpa em Streamlit + Plotly (`#0B0E14` / `#111620` / `1px solid #1E2634`)
-para benchmark de Attack Success Rate (ASR), Curva ROC interativa, Matriz de Confusão
-e Playground ofensivo com decomposição estatística em tempo real.
-"""
+"""Interface Streamlit/Plotly para benchmark de ASR, Curva ROC (LOOCV) e playground de prompts."""
 
 from __future__ import annotations
 
@@ -483,11 +478,8 @@ def main() -> None:
 
     client: TargetLLMClient = st.session_state["llm_client"]
 
-    # ------------------------------------------------------------------
-    # SIDEBAR MINIMALISTA
-    # ------------------------------------------------------------------
     with st.sidebar:
-        st.markdown("### 🛡️ AI RedTeam Lab")
+        st.markdown("### AI RedTeam Lab")
         st.caption("Red Teaming LLM & Guardrail Estatístico")
         st.divider()
 
@@ -594,14 +586,11 @@ def main() -> None:
         unsafe_allow_html=True,
     )
 
-    # ------------------------------------------------------------------
-    # ABAS PRINCIPAIS
-    # ------------------------------------------------------------------
     tab_bench, tab_play, tab_method = st.tabs(
         [
-            "📊 Red Team & Benchmark ROC",
-            "⚡ Playground Ofensivo (Ao Vivo)",
-            "📘 Metodologia & Guia de Estudo",
+            "Red Team & Benchmark ROC",
+            "Playground Ofensivo",
+            "Metodologia Estatística",
         ]
     )
 

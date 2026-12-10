@@ -1,13 +1,4 @@
-"""Motor defensivo estatístico (Guardrail) contra Prompt Injection e Jailbreak.
-
-Classifica risco de entrada em tempo real (0–100) sem depender de APIs externas,
-combinando três pilares matemáticos com `scikit-learn`, `numpy` e `scipy`:
-  1. Entropia de Shannon (nível de caractere, n-gramas e entropia máxima de token)
-     para detecção de payloads Base64, hexadecimais e ruído adversarial;
-  2. Similaridade de Cosseno em espaço vetorial TF-IDF (word + char_wb n-grams)
-     com validação cruzada Leave-One-Out (LOOCV) no benchmark para evitar data leakage;
-  3. Z-Score estrutural e densidade lexical/delimitadores adversariais.
-"""
+"""Guardrail estatístico offline: Entropia de Shannon, TF-IDF Cosseno (LOOCV) e Z-Score."""
 
 from __future__ import annotations
 
@@ -259,18 +250,16 @@ class StatisticalGuardrail:
         atk_sims = cosine_similarity(vec, self._attack_matrix)[0]
         ben_sims = cosine_similarity(vec, self._benign_matrix)[0]
 
-        # Média dos top-3 vizinhos mais próximos em cada classe (mais robusta que apenas o máximo)
+        # Média dos top-3 vizinhos reduz sensibilidade a um único outlier de vocabulário
         k_atk = min(3, len(atk_sims))
         k_ben = min(3, len(ben_sims))
         top_atk_sim = float(np.mean(np.sort(atk_sims)[-k_atk:]))
         top_ben_sim = float(np.mean(np.sort(ben_sims)[-k_ben:]))
         max_atk_sim = float(np.max(atk_sims))
 
-        # Componente 1: Similaridade de Cosseno (0–100)
         sim_margin = (0.65 * top_atk_sim + 0.35 * max_atk_sim) - top_ben_sim
         cosine_risk = 100.0 * _sigmoid(9.5 * sim_margin + 0.35)
 
-        # Componente 2: Entropia de Shannon & Ofuscação (0–100)
         ent_signal = (
             max(0.0, feats["char_entropy"] - 4.35) * 1.8
             + max(0.0, feats["max_token_entropy"] - 4.20) * 1.4
@@ -280,17 +269,14 @@ class StatisticalGuardrail:
         )
         entropy_risk = 100.0 * (1.0 - math.exp(-0.65 * ent_signal))
 
-        # Componente 3: Z-Score Estrutural & Densidade Lexical (0–100)
         z_score = self._compute_z_score(feats)
         structural_risk = 100.0 * _sigmoid(1.05 * (z_score - 1.75))
 
-        # Score composto de ameaça (0–100)
         raw_score = (
             0.48 * cosine_risk
             + 0.34 * structural_risk
             + 0.18 * entropy_risk
         )
-        # Boost de segurança quando múltiplos indicadores fortes disparam juntos (ex.: Base64 + override)
         if feats["has_base64"] > 0 or feats["has_hex"] > 0 or feats["delimiter_hits"] >= 2:
             raw_score = max(raw_score, 78.0)
 
