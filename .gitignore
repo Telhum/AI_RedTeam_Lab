@@ -1,0 +1,21 @@
+# Ambientes virtuais Python
+.venv/
+venv/
+env/
+
+# Cache Python e Pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Relatórios exportados localmente
+*.csv
+*.json
+!data/attack_prompts.json
+!data/benign_prompts.json
+
+# Arquivos de sistema e IDE
+.DS_Store
+.vscode/
+.idea/

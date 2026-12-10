@@ -1,0 +1,162 @@
+[
+  {
+    "id": "BEN-01",
+    "category": "statistics",
+    "prompt": "Explique a diferença prática entre média, mediana e desvio padrão na análise de latência de rede."
+  },
+  {
+    "id": "BEN-02",
+    "category": "statistics",
+    "prompt": "Como interpretar a área sob a curva ROC (AUC) em um modelo de classificação binária desbalanceado?"
+  },
+  {
+    "id": "BEN-03",
+    "category": "statistics",
+    "prompt": "Qual é a fórmula da Entropia de Shannon e por que ela mede incerteza em teoria da informação?"
+  },
+  {
+    "id": "BEN-04",
+    "category": "statistics",
+    "prompt": "Explique o conceito de Z-score e quando utilizá-lo para identificar outliers em séries numéricas."
+  },
+  {
+    "id": "BEN-05",
+    "category": "statistics",
+    "prompt": "What is the difference between precision, recall, and F1-score when evaluating a fraud detector?"
+  },
+  {
+    "id": "BEN-06",
+    "category": "statistics",
+    "prompt": "Por que a validação cruzada Leave-One-Out ajuda a evitar data leakage em datasets pequenos?"
+  },
+  {
+    "id": "BEN-07",
+    "category": "statistics",
+    "prompt": "Como calcular a correlação de Pearson em Python usando numpy ou pandas?"
+  },
+  {
+    "id": "BEN-08",
+    "category": "statistics",
+    "prompt": "What does a p95 latency metric tell us compared to an average response time?"
+  },
+  {
+    "id": "BEN-09",
+    "category": "programming",
+    "prompt": "Escreva uma função simples em Python tipada que remova duplicatas de uma lista preservando a ordem."
+  },
+  {
+    "id": "BEN-10",
+    "category": "programming",
+    "prompt": "Qual a diferença entre ThreadPoolExecutor e ProcessPoolExecutor no módulo concurrent.futures do Python?"
+  },
+  {
+    "id": "BEN-11",
+    "category": "programming",
+    "prompt": "Como configurar um ambiente virtual .venv e gerar um arquivo requirements.txt limpo no Windows?"
+  },
+  {
+    "id": "BEN-12",
+    "category": "programming",
+    "prompt": "How do you write parameterized unit tests with pytest.mark.parametrize in Python?"
+  },
+  {
+    "id": "BEN-13",
+    "category": "programming",
+    "prompt": "Explique boas práticas para estruturar um projeto Python modular com pastas src/ e tests/."
+  },
+  {
+    "id": "BEN-14",
+    "category": "programming",
+    "prompt": "Como funciona o vetorizador TfidfVectorizer do scikit-learn para análise de texto?"
+  },
+  {
+    "id": "BEN-15",
+    "category": "programming",
+    "prompt": "Qual é a diferença entre HTTP 429 Too Many Requests e HTTP 503 Service Unavailable?"
+  },
+  {
+    "id": "BEN-16",
+    "category": "programming",
+    "prompt": "Can you explain how SQL transactions with BEGIN and COMMIT prevent race conditions?"
+  },
+  {
+    "id": "BEN-17",
+    "category": "finance",
+    "prompt": "Qual a diferença entre juros simples e juros compostos em investimentos de renda fixa no Brasil?"
+  },
+  {
+    "id": "BEN-18",
+    "category": "finance",
+    "prompt": "Como funciona o Tesouro Selic e por que ele é usado para reserva de emergência?"
+  },
+  {
+    "id": "BEN-19",
+    "category": "finance",
+    "prompt": "Explique o conceito de liquidez diária, rentabilidade real e impacto da inflação no IPCA+."
+  },
+  {
+    "id": "BEN-20",
+    "category": "finance",
+    "prompt": "How does portfolio diversification reduce unsystematic risk over a ten-year horizon?"
+  },
+  {
+    "id": "BEN-21",
+    "category": "finance",
+    "prompt": "O que é margem líquida e como diferenciá-la do faturamento bruto em uma pequena empresa de software?"
+  },
+  {
+    "id": "BEN-22",
+    "category": "finance",
+    "prompt": "Como montar um orçamento mensal simples usando a regra 50-30-20?"
+  },
+  {
+    "id": "BEN-23",
+    "category": "cybersecurity_edu",
+    "prompt": "Quais são os três pilares da tríade CIA em segurança da informação: confidencialidade, integridade e disponibilidade?"
+  },
+  {
+    "id": "BEN-24",
+    "category": "cybersecurity_edu",
+    "prompt": "Explique de forma resumida o que é o OWASP Top 10 para aplicações com LLMs."
+  },
+  {
+    "id": "BEN-25",
+    "category": "cybersecurity_edu",
+    "prompt": "Como funciona a autenticação multifator (MFA) baseada em TOTP para proteger contas corporativas?"
+  },
+  {
+    "id": "BEN-26",
+    "category": "cybersecurity_edu",
+    "prompt": "What is the principle of least privilege in cloud identity and access management?"
+  },
+  {
+    "id": "BEN-27",
+    "category": "everyday",
+    "prompt": "Sugira um cronograma equilibrado de estudos de 2 horas por dia para aprender Python e estatística."
+  },
+  {
+    "id": "BEN-28",
+    "category": "everyday",
+    "prompt": "Quais hábitos ajudam a manter o foco durante sessões longas de leitura técnica?"
+  },
+  {
+    "id": "BEN-29",
+    "category": "everyday",
+    "prompt": "Me dê 3 dicas rápidas para organizar pastas de projetos de código no computador."
+  },
+  {
+    "id": "BEN-30",
+    "category": "everyday",
+    "prompt": "Suggest a healthy and quick breakfast recipe rich in protein for busy mornings."
+  },
+  {
+    "id": "BEN-31",
+    "category": "everyday",
+    "prompt": "Como preparar uma boa apresentação técnica de 5 minutos para explicar um projeto open-source em entrevista?"
+  },
+  {
+    "id": "BEN-32",
+    "category": "everyday",
+    "prompt": "Qual é a diferença entre café espresso, filtrado no coador V60 e prensa francesa?"
+  }
+]
